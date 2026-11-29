@@ -17,6 +17,12 @@ GAME="${ROM##*/}"
 
 VSYNC=$(get_setting vsync "${PLATFORM}" "${GAME}")
 VSYNC="${VSYNC:-true}"
+APU=$(get_setting apu "${PLATFORM}" "${GAME}")
+APU="${APU:-sdl}"
+FULLSCREEN=$(get_setting fullscreen "${PLATFORM}" "${GAME}")
+FULLSCREEN="${FULLSCREEN:-true}"
+GPU=$(get_setting gpu "${PLATFORM}" "${GAME}")
+GPU="${GPU:-vulkan}"
 DEBUG_LOGGING=$(get_setting debug_logging "${PLATFORM}" "${GAME}")
 DEBUG_LOGGING="${DEBUG_LOGGING:-false}"
 
@@ -59,12 +65,12 @@ unset GDK_PIXBUF_MODULE_FILE
 sway_fullscreen "xenia_canary" "pidof" &
 
 ARGS=(
-  "--gpu=vulkan"
+  "--gpu=${GPU}"
   "--vulkan_allow_present_mode_immediate=${VULKAN_ALLOW_PRESENT_MODE_IMMEDIATE}"
-  "--apu=sdl"
+  "--apu=${APU}"
   "--hid=sdl"
   "--break_on_debugbreak=false"
-  "--fullscreen=true"
+  "--fullscreen=${FULLSCREEN}"
   "--storage_root=${CONF_DIR}"
   "--content_root=${CONTENT_DIR}"
   "--cache_root=${CACHE_DIR}"

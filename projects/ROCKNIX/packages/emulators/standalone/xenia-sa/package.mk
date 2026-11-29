@@ -3,7 +3,7 @@
 
 PKG_NAME="xenia-sa"
 PKG_VERSION="96ce1ac47ee7646deac2a2c9c912351e8ff0edee" # works best
-#PKG_VERSION="352b8761db054623bbdc647a008de58a47af8d7b"
+#PKG_VERSION="078898ce11194f646adcf4478e2ccaf3e4796754"
 PKG_LICENSE="BSD-3-Clause"
 PKG_SITE="https://github.com/xenia-canary/xenia-canary"
 PKG_URL="${PKG_SITE}.git"
