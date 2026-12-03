@@ -4,19 +4,20 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 . /etc/profile
-set_kill set "-9 xenia_canary"
+set_kill set "-9 xenia_edge"
 
 CONF_DIR="/storage/.config/xenia"
 CONTENT_DIR="${CONF_DIR}/content"
 CACHE_DIR="${CONF_DIR}/cache"
-DEFAULT_CONF_FILE="/usr/config/xenia/xenia-canary.config.toml"
-CONF_FILE="${CONF_DIR}/xenia-canary.config.toml"
+DEFAULT_CONF_FILE="/usr/config/xenia/xenia-edge.config.toml"
+CONF_FILE="${CONF_DIR}/xenia-edge.config.toml"
 ROM="$1"
 PLATFORM="$2"
 GAME="${ROM##*/}"
 
 VSYNC=$(get_setting vsync "${PLATFORM}" "${GAME}")
 VSYNC="${VSYNC:-true}"
+
 APU=$(get_setting apu "${PLATFORM}" "${GAME}")
 APU="${APU:-sdl}"
 FULLSCREEN=$(get_setting fullscreen "${PLATFORM}" "${GAME}")
@@ -25,6 +26,7 @@ GPU=$(get_setting gpu "${PLATFORM}" "${GAME}")
 GPU="${GPU:-vulkan}"
 DEBUG_LOGGING=$(get_setting debug_logging "${PLATFORM}" "${GAME}")
 DEBUG_LOGGING="${DEBUG_LOGGING:-false}"
+
 
 # Current Xenia maps its VSync UI toggle to the inverse of Vulkan immediate
 # present mode: VSync on disables tearing/VRR-capable immediate presentation.
@@ -62,7 +64,7 @@ unset GDK_PIXBUF_MODULE_FILE
 
 # GTK creates an XWayland window, so match the process PID rather than a
 # Wayland app_id that isn't present.
-sway_fullscreen "xenia_canary" "pidof" &
+sway_fullscreen "xenia_edge" "pidof" &
 
 ARGS=(
   "--gpu=${GPU}"
@@ -99,4 +101,9 @@ if [ -n "${ROM}" ]; then
   ARGS+=("${ROM}")
 fi
 
-/usr/bin/xenia_canary "${ARGS[@]}"
+if [ -r /usr/share/turnip/turnip-env.sh ]; then
+  . /usr/share/turnip/turnip-env.sh
+  rocknix_turnip_apply xenia "$(get_setting turnip_driver "${PLATFORM}" "${GAME}")"
+fi
+
+/usr/bin/xenia_edge "${ARGS[@]}"
