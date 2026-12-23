@@ -82,7 +82,7 @@ pre_configure_host() {
 pre_configure_target(){
   unset TARGET_CMAKE_OPTS
   # Disable unneeded modules
-  MODULES_TO_DISABLE=("qt3d" "qtactiveqt" "qtcanvaspainter" "qtcharts" "qtcoap" "qtconnectivity" "qtdatavis3d"
+  MODULES_TO_DISABLE=("qt3d" "qtactiveqt" "qtcanvaspainter" "qtcoap" "qtconnectivity" "qtdatavis3d"
                       "qtdoc" "qtgraphs" "qtgrpc" "qthttpserver" "qtimageformats"
                       "qtlottie" "qtmqtt" "qtnetworkauth" "qtopcua" "qtopenapi"
                       "qtquick3d" "qtquick3dphysics" "qtquickeffectmaker" "qtquicktimeline" "qtremoteobjects"
@@ -96,7 +96,7 @@ pre_configure_target(){
   # Conditionals: qtwayland
   MODULES_TO_ENABLE=("qtbase" "qtmultimedia" "qtshadertools" "qtdeclarative" "qtserialbus"
                      "qtserialport" "qtsvg" "qttools" "qtwebsockets" "qtlanguageserver"
-                     "qt5compat" "qtlocation" "qtpositioning" "qtsensors" "qtspeech" "qtvirtualkeyboard")
+                     "qt5compat" "qtlocation" "qtpositioning" "qtsensors" "qtspeech" "qtvirtualkeyboard" "qtcharts")
   for module in "${MODULES_TO_ENABLE[@]}"; do
     PKG_CMAKE_OPTS_TARGET+=" -DBUILD_${module}=ON"
   done
