@@ -98,6 +98,12 @@ case "${DEVICE}" in
     LIBRETRO_CORES+=" beetle-psx-lr beetle-saturn-lr bsnes-lr bsnes-hd-lr dolphin-lr"
 esac
 
+case "${ARCH}:${DEVICE}" in
+  aarch64:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+    PKG_EMUS+=" peanuts-native-sa"
+    ;;
+esac
+
 # Split building emulators into 2 stages, needed to fit the jobs into the 6 hour GH runner time limit.
 case "${TARGET_TYPE}" in
   cores_only)
@@ -1685,6 +1691,11 @@ makeinstall_target() {
   case ${DEVICE} in
     SM8250|SM8550)
       add_emu_core switch eden eden-sa true
+      case "${ARCH}:${DEVICE}" in
+        aarch64:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+          add_emu_core switch peanuts-native peanuts-native-sa false
+          ;;
+      esac
       add_es_system switch
       install_script "Start Eden.sh"
     ;;
