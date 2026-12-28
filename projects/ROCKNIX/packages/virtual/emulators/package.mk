@@ -73,13 +73,13 @@ case "${DEVICE}" in
   SM8250|SM6450|SDM845)
     [ "${ENABLE_32BIT}" == "true" ] && EMUS_32BIT="box86 daedalusx64-sa desmume-lr gpsp-lr pcsx_rearmed-lr"
     PKG_EMUS+=" aethersx2-sa azahar-sa bigpemu-sa cemu-sa dolphin-sa heroic mednafen melonds-sa nanoboyadvance-sa rpcs3-sa supermodel-sa \
-                xemu-sa skyemu-sa steam vita3kplus-sa vita3k-sa armsx2-sa eden-sa xenia-sa armsx3-sa"
+                xemu-sa skyemu-sa steam vita3kplus-sa vita3k-sa armsx2-sa"
     LIBRETRO_CORES+=" azahar-lr beetle-psx-lr beetle-saturn-lr bsnes-lr bsnes-hd-lr dolphin-lr hakux-lr kronos-lr uae4arm-lr"
     ;;
   SM8550|SM7675)
     [ "${ENABLE_32BIT}" == "true" ] && EMUS_32BIT="box86 daedalusx64-sa desmume-lr gpsp-lr pcsx_rearmed-lr"
     PKG_EMUS+=" aethersx2-sa ares-sa azahar-sa bigpemu-sa cemu-sa dolphin-sa drastic-sa gopher64-sa heroic mednafen melonds-sa nanoboyadvance-sa rpcs3-sa supermodel-sa \
-                xemu-sa skyemu-sa steam vita3kplus-sa vita3k-sa armsx2-sa eden-sa xenia-sa armsx3-sa"
+                xemu-sa skyemu-sa steam vita3kplus-sa vita3k-sa armsx2-sa"
     LIBRETRO_CORES+=" azahar-lr beetle-psx-lr beetle-saturn-lr bsnes-lr bsnes-hd-lr dolphin-lr hakux-lr kronos-lr uae4arm-lr"
     ;;
   SM8650|SM8750)
@@ -99,7 +99,7 @@ case "${DEVICE}" in
 esac
 
 case "${ARCH}:${DEVICE}" in
-  aarch64:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+  aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
     PKG_EMUS+=" peanuts-native-sa"
     ;;
 esac
