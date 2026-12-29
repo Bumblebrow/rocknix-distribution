@@ -99,7 +99,7 @@ case "${DEVICE}" in
 esac
 
 case "${ARCH}:${DEVICE}" in
-  aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+  aarch64-SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
     PKG_EMUS+=" peanuts-native-sa"
     ;;
 esac
@@ -1698,7 +1698,7 @@ makeinstall_target() {
     SM8250|SM8550)
       add_emu_core switch eden eden-sa true
       case "${ARCH}:${DEVICE}" in
-        aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+        aarch:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
           add_emu_core switch peanuts-native peanuts-native-sa false
           ;;
       esac
