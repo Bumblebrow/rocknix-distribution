@@ -106,7 +106,7 @@ esac
 
 case "${ARCH}:${DEVICE}" in
   aarch64:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
-    PKG_EMUS+=" eden-sa xenia-sa armsx3-sa"
+    PKG_EMUS+=" eden-sa xenia-sa armsx3-sa lichii-sa"
     ;;
 esac
 
@@ -1700,6 +1700,7 @@ makeinstall_target() {
       case "${ARCH}:${DEVICE}" in
         aarch:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
           add_emu_core switch peanuts-native peanuts-native-sa false
+          add_emu_core switch lichii lichii-sa false
           ;;
       esac
       add_es_system switch
